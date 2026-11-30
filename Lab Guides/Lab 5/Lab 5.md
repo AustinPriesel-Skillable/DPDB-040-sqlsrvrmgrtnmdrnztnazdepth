@@ -119,7 +119,7 @@ SalesDB and InventoryDB go to Managed Instance because of their instance-scoped 
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image15.png)
 
-1. On the **Basics** tab, set **Resource group** to **ResourceGroup1**, **Managed Instance name** to **sqlmi-fabrikam-jd427** and **Region** to **Central US**.
+1. On the **Basics** tab, set **Resource group** to **ResourceGroup1**, **Managed Instance name** to **sqlmi-fabrikam-@lab.labinstance.id** and **Region** to **Central US**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image16.png)
 
@@ -404,7 +404,7 @@ ReportingDB and FinanceDB go to Azure SQL Database because they have no instance
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image51.png)
 
-1. In the **Create SQL Database Server** pane, set **Server name** to `sql-fabrikam-jd427`, **Location** to **Central US**, **Authentication method** to **Use SQL authentication**, **Server admin login** to `sqladminuser`, and **Password** and **Confirm password** to +++Fabrikam!Lab2026+++. Click **OK**.
+1. In the **Create SQL Database Server** pane, set **Server name** to `sql-fabrikam-@lab.labinstance.id`, **Location** to **Central US**, **Authentication method** to **Use SQL authentication**, **Server admin login** to `sqladminuser`, and **Password** and **Confirm password** to +++Fabrikam!Lab2026+++. Click **OK**.
 
     ![A screenshot of a computer screen Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image52.png)
 
@@ -449,7 +449,7 @@ ReportingDB and FinanceDB go to Azure SQL Database because they have no instance
 
 ### Task 2: Add FinanceDB to the same server (Wave 3)
 
-1. On the ReportingDB **Overview** page, click the **Server name** link (sql-fabrikam-jd427).
+1. On the ReportingDB **Overview** page, click the **Server name** link (sql-fabrikam-@lab.labinstance.id).
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image62.png)
 
@@ -539,7 +539,7 @@ The managed instance has no public endpoint, so you test it from sqlvm-docs, whi
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image77.png)
 
-1. Click **sqlmi-fabrikam-jd427**. If it isn’t listed yet, click the **Notifications** (bell) icon and click **Deployment in progress** to watch it.
+1. Click **sqlmi-fabrikam-@lab.labinstance.id**. If it isn’t listed yet, click the **Notifications** (bell) icon and click **Deployment in progress** to watch it.
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image78.png)
 
@@ -551,7 +551,7 @@ The managed instance has no public endpoint, so you test it from sqlvm-docs, whi
 
 1. Copy the **Host** value,
 
-    **for example** sqlmi-fabrikam-jd427.abc123def456.database.windows.net.
+    **for example** sqlmi-fabrikam-@lab.labinstance.id.abc123def456.database.windows.net.
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image80.png)
 
@@ -650,7 +650,7 @@ The managed instance has no public endpoint, so you test it from sqlvm-docs, whi
 
 1. Change the filter value to **2**.
 
-    **Expected result:** only **sqlmi-fabrikam-jd427** is listed. SalesDB and InventoryDB share one instance, so they move as one wave.
+    **Expected result:** only **sqlmi-fabrikam-@lab.labinstance.id** is listed. SalesDB and InventoryDB share one instance, so they move as one wave.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image91.png)
 
