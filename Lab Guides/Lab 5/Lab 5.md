@@ -455,7 +455,7 @@ ReportingDB and FinanceDB go to Azure SQL Database because they have no instance
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image63.png)
 
-1. Set **Database name** to `FinanceDB`.
+1. Set **Database name** to `FinanceDB` and **workload environment** to **development**.
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image64.png)
 
