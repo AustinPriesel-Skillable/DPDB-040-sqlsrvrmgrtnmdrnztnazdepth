@@ -430,7 +430,7 @@ ReportingDB and FinanceDB go to Azure SQL Database because they have no instance
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image58.png)
 
-1. Click **Next** until you reach the **Tags** tab. Add **MigrationWave** with value **1**, and **Workload** with value **ReportingDB**.
+1. Click **Next** until you reach the **Tags** tab. Add `MigrationWave` with value `1` and `Workload` with value `ReportingDB`.
 
     Click **Review + create**.
 
