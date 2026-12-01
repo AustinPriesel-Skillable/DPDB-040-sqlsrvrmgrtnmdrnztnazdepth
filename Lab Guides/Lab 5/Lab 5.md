@@ -240,7 +240,7 @@ DocsArchive goes to a VM because it uses FILESTREAM, which neither PaaS target s
 
     1. **SQL connectivity:** Private (within Virtual Network)
 
-    1. **SQL Authentication:** Enable, with **Login name** sqladminuser and **Password** Fabrikam!Lab2026
+    1. **SQL Authentication:** Enable, **Login name** `sqladminuser` and **Password** `Fabrikam!Lab2026`
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image37.png)
 
