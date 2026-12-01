@@ -455,7 +455,7 @@ ReportingDB and FinanceDB go to Azure SQL Database because they have no instance
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image63.png)
 
-1. Set **Database name** to **FinanceDB**.
+1. Set **Database name** to `FinanceDB`.
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image64.png)
 
@@ -471,7 +471,7 @@ ReportingDB and FinanceDB go to Azure SQL Database because they have no instance
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image68.png)
 
-1. Click **Next** until you reach the **Tags** tab. Add **MigrationWave** with value **3**, and **Workload** with value **FinanceDB**.
+1. Click **Next** until you reach the **Tags** tab. Add `MigrationWave` with value `3`, and `Workload` with value `FinanceDB`.
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image69.png)
 
@@ -488,7 +488,7 @@ ReportingDB and FinanceDB go to Azure SQL Database because they have no instance
 
 1. Open **FinanceDB** and, and in the left menu, click **Query editor**.
 
-1. On the **SQL server authentication** tab, enter `sqladminuser` and **Fabrikam!Lab2026**, and click **OK**. If you see a firewall error, click **Allowlist IP** in the message, then click **OK** again.
+1. On the **SQL server authentication** tab, enter `sqladminuser` and `Fabrikam!Lab2026` and click **OK**. If you see a firewall error, click **Allowlist IP** in the message, then click **OK** again.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image72.png)
 
