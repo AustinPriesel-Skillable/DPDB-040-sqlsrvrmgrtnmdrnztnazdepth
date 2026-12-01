@@ -499,9 +499,9 @@ ReportingDB and FinanceDB go to Azure SQL Database because they have no instance
 1. Run this query. It tries to read a table in ReportingDB from FinanceDB, the kind of query InventoryDB runs against SalesDB:
 
 
-### T-SQL
-
+    ```T-SQL
     SELECT TOP (1) name FROM ReportingDB.sys.objects;
+    ```
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image74.png)
 
@@ -511,9 +511,8 @@ ReportingDB and FinanceDB go to Azure SQL Database because they have no instance
 
 1. Clear the editor and run:
 
-    **T-SQL**
 
-    ```
+    ```T-SQL
     DECLARE @v VECTOR(3) = '[0.1, 2, 30]';
     SELECT CAST(@v AS nvarchar(100)) AS vector_value,
     DATABASEPROPERTYEX(DB_NAME(), 'ServiceObjective') AS
@@ -533,7 +532,7 @@ The managed instance has no public endpoint, so you test it from sqlvm-docs, whi
 
 ### Task 1: Confirm the deployment
 
-1. In the portal search bar, type **SQL managed instances** and, under **Services**, select **Azure SQL Managed Instance**.
+1. In the portal search bar, type `SQL managed instances` and, under **Services**, select **Azure SQL Managed Instance**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image77.png)
 
@@ -549,14 +548,14 @@ The managed instance has no public endpoint, so you test it from sqlvm-docs, whi
 
 1. Copy the **Host** value,
 
-    **for example** sqlmi-fabrikam-@lab.labinstance.id.abc123def456.database.windows.net.
+    >[!Note] **For Example:** sqlmi-fabrikam-@lab.labinstance.id.abc123def456.database.windows.net.
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image80.png)
 
 
 ### Task 2: Prove the selection criteria
 
-1. Open **sqlvm-docs**: in the portal search bar, type **Virtual machines**, select **Virtual machines**.
+1. Open **sqlvm-docs**: in the portal search bar, type `Virtual machines`, select **Virtual machines**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image81.png)
 
@@ -594,14 +593,11 @@ The managed instance has no public endpoint, so you test it from sqlvm-docs, whi
 
 
 ### Expected result:
-    - server_name is your instance name and engine_edition is 8, which
-  identifies Azure SQL Managed Instance.
+    - server_name is your instance name and engine_edition is 8, which identifies Azure SQL Managed Instance.
 
-    - orders_seen_from_inventorydb is 2. InventoryDB reads SalesDB with a
-  three-part name, the kind of query that returned error 40515 on Azure SQL Database.
+    - orders_seen_from_inventorydb is 2. InventoryDB reads SalesDB with a three-part name, the kind of query that returned error 40515 on Azure SQL Database.
 
-    - agent_jobs is 0 or higher, with no error. Azure SQL Database has no
-  msdb and no SQL Agent.
+    - agent_jobs is 0 or higher, with no error. Azure SQL Database has no msdb and no SQL Agent.
 
 
 >[!Note] If the output shows a timeout or “network-related” error, check that the instance Status is Ready, that *{host}* was replaced with the full Host value, and that sqlvm-docs is in subnet snet-sqlvm of vnet-fabrikam (the VM’s Networking page).
@@ -630,7 +626,7 @@ The managed instance has no public endpoint, so you test it from sqlvm-docs, whi
 
 ### Task 4: Review the targets by migration wave
 
-1. In the portal search bar, type **All resources** and select **All resources**.
+1. In the portal search bar, type `All resources` and select **All resources**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image87.png)
 
