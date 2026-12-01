@@ -86,7 +86,7 @@ The managed instance and the SQL VM share one virtual network so the VM can reac
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image8.png)
 
-1. Set **Name** to **snet-sqlvm**, **Starting address** to **10.0.1.0** and **Size** to **/24**.
+1. Set **Name** to `snet-sqlvm` **Starting address** to `10.0.1.0` and **Size** to `24`
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image9.png)
 
@@ -111,7 +111,7 @@ The managed instance and the SQL VM share one virtual network so the VM can reac
 
 SalesDB and InventoryDB go to Managed Instance because of their instance-scoped features: a cross-database query and Service Broker. You use the size Azure Arc recommended in Lab 2: Next-gen General Purpose, Standard-series (Gen5), 4 vCores and 32 GB.
 
-1. In the top search bar on **Azure Portal**, type **SQL managed instances** and select **SQL managed instances** under **Services**.
+1. In the top search bar on **Azure Portal**, type `SQL managed instances` and select **SQL managed instances** under **Services**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image14.png)
 
@@ -119,7 +119,7 @@ SalesDB and InventoryDB go to Managed Instance because of their instance-scoped 
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image15.png)
 
-1. On the **Basics** tab, set **Resource group** to **ResourceGroup1**, **Managed Instance name** to **sqlmi-fabrikam-@lab.labinstance.id** and **Region** to **Central US**.
+1. On the **Basics** tab, set **Resource group** to **ResourceGroup1**, **Managed Instance name** to `sqlmi-fabrikam-@lab.labinstance.id` and **Region** to **Central US**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image16.png)
 
@@ -170,9 +170,9 @@ SalesDB and InventoryDB go to Managed Instance because of their instance-scoped 
 
 1. Add two tags:
 
-    1. **Name:** MigrationWave, **Value:** 2
+    1. **Name:** `MigrationWave`, **Value:** `2`
 
-    1. **Name:** Workload, **Value:** SalesDB and InventoryDB
+    1. **Name:** `Workload`, **Value:** SalesDB and InventoryDB
 
     Click **Review + create**.
 
@@ -211,15 +211,13 @@ DocsArchive goes to a VM because it uses FILESTREAM, which neither PaaS target s
 
 1. On the **Basics** tab, set:
 
-    - **Resource group:@lab.CloudResourceGroup(ResourceGroup1).Name
-    - **Virtual machine name:** sqlvm-docs
-    - **Region:@lab.CloudResourceGroup(ResourceGroup1).Location
+    - **Resource group:** @lab.CloudResourceGroup(ResourceGroup1).Name
+    - **Virtual machine name:** `sqlvm-docs`
+    - **Region:** @lab.CloudResourceGroup(ResourceGroup1).Location
     - **Availability options:** No infrastructure redundancy required
-    - **Size:** click **See all sizes**, search for `D2ads_v5`, select
-    **Standard_D2ads_v5** and click **Select**
-
-    - **Username:** sqladminuser
-    - **Password** and **Confirm password:** Fabrikam!Lab2026
+    - **Size:** click **See all sizes**, search for `D2ads_v5`, select **Standard_D2ads_v5** and click **Select**
+    - **Username:** `sqladminuser`
+    - **Password** and **Confirm password:** `Fabrikam!Lab2026`
     - **Public inbound ports:** Allow selected ports, with **RDP (3389)**
     selected
 
@@ -267,9 +265,9 @@ DocsArchive goes to a VM because it uses FILESTREAM, which neither PaaS target s
 
 1. Navigate to **Tags** tab and add two tags:
 
-    1. **Name:** MigrationWave, **Value:** 3
+    1. **Name:** `MigrationWave`, **Value:** `3`
 
-    1. **Name:** Workload, **Value:** DocsArchive
+    1. **Name:** `Workload`, **Value:** `DocsArchive`
 
     Click **Review + create**.
 
