@@ -49,7 +49,7 @@ After completing this lab, you will be able to:
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%207/media/image6.png)
 
-1. Under **Compute + storage**, click **Configure database**. Set **Service tier** to **General Purpose**, **Compute tier** to **Serverless** and **Max vCores** to **2**. Under **Auto-pause delay**, disable **Enable auto-pause**. Set **Would you like to make this database zone redundant?** to **No**. Click **Apply**.
+1. Under **Compute + storage**, click **Configure database**. Set **Service tier** to **General Purpose**, **Compute tier** to **Serverless** and **Max vCores** to **2**. Under **Auto-pause delay**, **disable auto-pause**. Set **Would you like to make this database zone redundant?** to **No**. Click **Apply**.
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%207/media/image7.png)
 
