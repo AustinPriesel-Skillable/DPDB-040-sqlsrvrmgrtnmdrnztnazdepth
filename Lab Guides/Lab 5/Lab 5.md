@@ -393,46 +393,27 @@ generated](./media/image40.png)
     version and storage layout: **PowerShell (Run command on
     sqlvm-docs)**
 
-> New-Item -ItemType Directory -Path C:\Lab -Force | Out-Null
->
-> function Invoke-LabSql {
->
-> param(\[string\]$Server, \[string\]$Query, \[string\]$Database =
-> 'master')
->
-> $cs = "Server=$Server;Database=$Database;User
-> ID=sqladminuser;Password=Fabrikam!Lab2026;Encrypt=True;TrustServerCertificate=True;Connect
-> Timeout=30"
->
-> $conn = New-Object System.Data.SqlClient.SqlConnection $cs
->
-> $adapter = New-Object System.Data.SqlClient.SqlDataAdapter $Query,
-> $conn
->
-> $results = New-Object System.Data.DataSet
->
-> \[void\]$adapter.Fill($results)
->
-> foreach ($t in $results.Tables) { $t | Format-List | Out-String -Width
-> 200 }
->
-> }
->
-> \# Save the helper so later scripts can load it
->
-> "function Invoke-LabSql {" + ${function:Invoke-LabSql} + "}" |
-> Set-Content C:\Lab\Invoke-LabSql.ps1
->
-> Invoke-LabSql -Server localhost -Query "SELECT
-> SERVERPROPERTY('ProductMajorVersion') AS major_version,
-> SERVERPROPERTY('Edition') AS edition,
-> SERVERPROPERTY('InstanceDefaultDataPath') AS data_path,
-> SERVERPROPERTY('InstanceDefaultLogPath') AS log_path, (SELECT TOP (1)
-> physical_name FROM sys.master_files WHERE database_id = 2) AS
-> tempdb_file;"
->
+  ```
+  New-Item -ItemType Directory -Path C:\Lab -Force | Out-Null
+  
+  function Invoke-LabSql {
+  param([string]$Server, [string]$Query, [string]$Database = 'master')
+  $cs = "Server=$Server;Database=$Database;User ID=sqladminuser;Password=Fabrikam!Lab2026;Encrypt=True;TrustServerCertificate=True;Connect Timeout=30"
+  $conn = New-Object System.Data.SqlClient.SqlConnection $cs
+  $adapter = New-Object System.Data.SqlClient.SqlDataAdapter $Query, $conn
+  $results = New-Object System.Data.DataSet
+  [void]$adapter.Fill($results)
+  foreach ($t in $results.Tables) { $t | Format-List | Out-String -Width 200 }
+    }
+  
+  # Save the helper so later scripts can load it
+  "function Invoke-LabSql {" + ${function:Invoke-LabSql} + "}" | Set-Content C:\Lab\Invoke-LabSql.ps1
+  
+  Invoke-LabSql -Server localhost -Query "SELECT SERVERPROPERTY('ProductMajorVersion') AS major_version, SERVERPROPERTY('Edition') AS edition, SERVERPROPERTY('InstanceDefaultDataPath') AS data_path, SERVERPROPERTY('InstanceDefaultLogPath') AS log_path, (SELECT TOP (1) physical_name FROM sys.master_files WHERE database_id = 2) AS tempdb_file;"
+```
+
 > ![](./media/image44.png)
->
+
 > **Expected result:** after up to a minute, the Output pane shows
 > major_version 17 (SQL Server 2025), an Enterprise Developer edition,
 > data_path on the F: drive, log_path on the G: drive and tempdb_file on
