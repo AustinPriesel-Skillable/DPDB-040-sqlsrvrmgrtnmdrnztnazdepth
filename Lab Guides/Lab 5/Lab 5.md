@@ -324,15 +324,15 @@ In this task, you prove that the VM meets the two requirements for DocsArchive. 
 
     Click **Review + create**.
     
-    ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/mediaimage40.png)
+    ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image40.png)
 
 10. Then **Create**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/mediaimage41.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image41.png)
     
     **Expected result:** deployment starts and takes 8 to 12 minutes. Don’t wait. Go straight to Exercise 2, then return here for Task 2.
     
-    ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/mediaimage42.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image42.png)
 
 #### **Task 2: Check the storage layout**
 
@@ -340,7 +340,7 @@ In this task, you prove that the VM meets the two requirements for DocsArchive. 
     virtual machine’s left menu, click **Operations \> Run command**,
     then click **RunPowerShellScript**.
     
-    ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/mediaimage43.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image43.png)
 
 2.  Paste this script into the **Run Command Script** box and click
     **Run**. It saves a small helper, **Invoke-LabSql**, that runs T-SQL
@@ -367,11 +367,11 @@ In this task, you prove that the VM meets the two requirements for DocsArchive. 
   Invoke-LabSql -Server localhost -Query "SELECT SERVERPROPERTY('ProductMajorVersion') AS major_version, SERVERPROPERTY('Edition') AS edition, SERVERPROPERTY('InstanceDefaultDataPath') AS data_path, SERVERPROPERTY('InstanceDefaultLogPath') AS log_path, (SELECT TOP (1) physical_name FROM sys.master_files WHERE database_id = 2) AS tempdb_file;"
 ```
 
-![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/mediaimage44.png)
+![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image44.png)
 
 **Expected result:** after up to a minute, the Output pane shows major_version 17 (SQL Server 2025), an Enterprise Developer edition, data_path on the F: drive, log_path on the G: drive and tempdb_file on the D: drive (the local SSD). Data, log and tempdb each have their own drive.
 
-![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/mediaimage45.png)
+![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image45.png)
 
 #### **Task 3: Prove the selection criteria and AI readiness**
 
@@ -398,7 +398,7 @@ AI features need.
 
     **Expected result**: MSSQLSERVER with status Running.
     
-    ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/mediaimage46.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image46.png)
 
 2.  Replace the script with this one and click **Run**. It sets the
     FILESTREAM access level, creates a test database with a FILESTREAM
@@ -418,7 +418,7 @@ AI features need.
     Invoke-LabSql -Server localhost -Query "DECLARE @v VECTOR(3) = '[0.1, 2, 30]'; SELECT CAST(@v AS nvarchar(100)) AS vector_value;"
     ```
 
-![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/mediaimage47.png)
+![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image47.png)
 
 **Expected result**: three files for DocsArchive_Target, one of them
 with type_desc FILESTREAM, followed by a vector_value of the three
@@ -431,7 +431,7 @@ Note: If you see an error about FILESTREAM being disabled, step 1 didn’t
 finish. Run step 1 again, wait for Running, then run this step again.
 
 ![A screenshot of a computer Description automatically
-generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/mediaimage48.png)
+generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image48.png)
 
 ### **Exercise 2: Deploy Azure SQL Database**
 
