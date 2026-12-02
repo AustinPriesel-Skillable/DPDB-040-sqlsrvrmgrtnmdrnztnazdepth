@@ -435,24 +435,16 @@ AI features need.
     and click **Run**. It enables FILESTREAM on the SQL Server service
     and restarts SQL Server: **PowerShell (Run command on sqlvm-docs)**
 
-> $ns = Get-CimInstance -Namespace root\Microsoft\SqlServer -ClassName
-> \_\_NAMESPACE |
->
-> Where-Object Name -like 'ComputerManagement\*' | Sort-Object Name
-> -Descending | Select-Object -First 1
->
-> $fs = Get-CimInstance -Namespace
-> "root\Microsoft\SqlServer\\($ns.Name)" -ClassName FilestreamSettings
-> -Filter "InstanceName='MSSQLSERVER'"
->
-> Invoke-CimMethod -InputObject $fs -MethodName EnableFilestream
-> -Arguments @{ AccessLevel = 1; ShareName = 'MSSQLSERVER' } | Out-Null
->
-> Restart-Service MSSQLSERVER -Force
->
-> Start-Service SQLSERVERAGENT -ErrorAction SilentlyContinue
->
-> Get-Service MSSQLSERVER | Select-Object Name, Status | Out-String
+    ```
+    $ns = Get-CimInstance -Namespace root\Microsoft\SqlServer -ClassName __NAMESPACE |
+          Where-Object Name -like 'ComputerManagement*' | Sort-Object Name -Descending | Select-Object -First 1
+    $fs = Get-CimInstance -Namespace "root\Microsoft\SqlServer\$($ns.Name)" -ClassName FilestreamSettings -Filter "InstanceName='MSSQLSERVER'"
+    Invoke-CimMethod -InputObject $fs -MethodName EnableFilestream -Arguments @{ AccessLevel = 1; ShareName = 'MSSQLSERVER' } | Out-Null
+
+    Restart-Service MSSQLSERVER -Force
+    Start-Service SQLSERVERAGENT -ErrorAction SilentlyContinue
+    Get-Service MSSQLSERVER | Select-Object Name, Status | Out-String
+    ```
 
 **Expected result**: MSSQLSERVER with status Running.
 
@@ -462,33 +454,19 @@ AI features need.
     FILESTREAM access level, creates a test database with a FILESTREAM
     filegroup on the data drive, and declares a vector:
 
-> . C:\Lab\Invoke-LabSql.ps1
->
-> Invoke-LabSql -Server localhost -Query "EXEC sp_configure 'filestream
-> access level', 1; RECONFIGURE;"
->
-> Invoke-LabSql -Server localhost -Query "
->
-> DECLARE @p nvarchar(400) =
-> CAST(SERVERPROPERTY('InstanceDefaultDataPath') AS nvarchar(400));
->
-> DECLARE @s nvarchar(max) = N'CREATE DATABASE DocsArchive_Target
->
-> ON PRIMARY (NAME = DocsArchive_data, FILENAME = ''' + @p +
-> N'DocsArchive_Target.mdf''),
->
-> FILEGROUP FS CONTAINS FILESTREAM (NAME = DocsArchive_fs, FILENAME =
-> ''' + @p + N'DocsArchive_Target_fs'')';
->
-> IF DB_ID('DocsArchive_Target') IS NULL EXEC (@s);
->
-> SELECT name, type_desc, physical_name FROM sys.master_files WHERE
-> database_id = DB_ID('DocsArchive_Target');
->
-> "
->
-> Invoke-LabSql -Server localhost -Query "DECLARE @v VECTOR(3) = '\[0.1,
-> 2, 30\]'; SELECT CAST(@v AS nvarchar(100)) AS vector_value;"
+    ```
+    . C:\Lab\Invoke-LabSql.ps1
+    Invoke-LabSql -Server localhost -Query "EXEC sp_configure 'filestream access level', 1; RECONFIGURE;"
+    Invoke-LabSql -Server localhost -Query "
+    DECLARE @p nvarchar(400) = CAST(SERVERPROPERTY('InstanceDefaultDataPath') AS nvarchar(400));
+    DECLARE @s nvarchar(max) = N'CREATE DATABASE DocsArchive_Target
+      ON PRIMARY (NAME = DocsArchive_data, FILENAME = ''' + @p + N'DocsArchive_Target.mdf''),
+      FILEGROUP FS CONTAINS FILESTREAM (NAME = DocsArchive_fs, FILENAME = ''' + @p + N'DocsArchive_Target_fs'')';
+    IF DB_ID('DocsArchive_Target') IS NULL EXEC (@s);
+    SELECT name, type_desc, physical_name FROM sys.master_files WHERE database_id = DB_ID('DocsArchive_Target');
+    "
+    Invoke-LabSql -Server localhost -Query "DECLARE @v VECTOR(3) = '[0.1, 2, 30]'; SELECT CAST(@v AS nvarchar(100)) AS vector_value;"
+    ```
 
 ![](./media/image47.png)
 
