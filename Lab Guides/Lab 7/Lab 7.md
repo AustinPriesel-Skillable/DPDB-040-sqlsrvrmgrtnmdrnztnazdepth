@@ -243,7 +243,7 @@ An analyst runs a price update without a WHERE clause and sets every product’s
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%207/media/image35.png)
 
-1. In **FinanceDB_restored**, open **Query editor**, sign in and run:
+1. In **FinanceDB_restored**, open **Query editor**, sign in using the password `Fabrikam!Lab2026` and run:
 
     **T-SQL (on FinanceDB_restored)**
 
