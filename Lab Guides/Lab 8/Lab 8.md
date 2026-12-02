@@ -90,7 +90,7 @@ After completing this lab, you will be able to:
 
     - **Resource group:** @lab.CloudResourceGroup(ResourceGroup1).Name
     - **Server name:** `sql-fabrikam-dr-@lab.labinstance.id`
-    - **Location:** @lab.CloudResourceGroup(ResourceGroup1).Location
+    - **Location:** **East US**
     - **Authentication method:** Use SQL authentication
     - **Server admin login:** `sqladminuser`
     - **Password** and **Confirm password:** `Fabrikam!Lab2026`
