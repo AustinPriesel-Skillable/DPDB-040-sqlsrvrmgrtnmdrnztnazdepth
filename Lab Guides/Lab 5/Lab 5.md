@@ -501,7 +501,7 @@ ReportingDB and FinanceDB go to Azure SQL Database because they have no instance
 1. Run this query. It tries to read a table in ReportingDB from FinanceDB, the kind of query InventoryDB runs against SalesDB:
 
 
-    ```T-SQL
+    ```TSQL
     SELECT TOP (1) name FROM ReportingDB.sys.objects;
     ```
 
@@ -514,7 +514,7 @@ ReportingDB and FinanceDB go to Azure SQL Database because they have no instance
 1. Clear the editor and run:
 
 
-    ```T-SQL
+    ```TSQL
     DECLARE @v VECTOR(3) = '[0.1, 2, 30]';
     SELECT CAST(@v AS nvarchar(100)) AS vector_value,
     DATABASEPROPERTYEX(DB_NAME(), 'ServiceObjective') AS
