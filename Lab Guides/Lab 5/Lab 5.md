@@ -463,7 +463,9 @@ ReportingDB and FinanceDB go to Azure SQL Database because they have no instance
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image65.png)
 
-1. Choose the same settings as ReportingDB: **General Purpose**, **Serverless**, **Max vCores 2**, **Auto-pause delay 1 hour**. Click **Apply**. Set **Backup storage redundancy** to **Locally-redundant backup storage**.
+1. Choose the same settings as ReportingDB: **General Purpose**, **Serverless**, **Max vCores 2**, **Auto-pause delay 1 hour**. Select **No** under *Would you like to make this database zone redundant?*
+  
+1. Click **Apply**. Set **Backup storage redundancy** to **Locally-redundant backup storage**.
 
     ![A screenshot of a computer screen Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image66.png)
 
