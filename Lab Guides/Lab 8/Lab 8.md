@@ -88,12 +88,12 @@ After completing this lab, you will be able to:
 
 1. On the **Basics** tab, set:
 
-    - **Resource group:@lab.CloudResourceGroup(ResourceGroup1).Name
+    - **Resource group:** @lab.CloudResourceGroup(ResourceGroup1).Name
     - **Server name:** `sql-fabrikam-dr-@lab.labinstance.id`
-    - **Location:@lab.CloudResourceGroup(ResourceGroup1).Location
+    - **Location:** @lab.CloudResourceGroup(ResourceGroup1).Location
     - **Authentication method:** Use SQL authentication
     - **Server admin login:** `sqladminuser`
-    - **Password** and **Confirm password:** +++Fabrikam!Lab2026+++
+    - **Password** and **Confirm password:** `Fabrikam!Lab2026`
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%208/media/image16.png)
 
