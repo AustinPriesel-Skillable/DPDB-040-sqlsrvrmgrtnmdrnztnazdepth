@@ -575,20 +575,14 @@ The managed instance has no public endpoint, so you test it from sqlvm-docs, whi
     ```
     . C:\Lab\Invoke-LabSql.ps1
     $mi = '*{host}*'
-    Invoke-LabSql -Server $mi -Query "SELECT @@SERVERNAME AS server_name,
-    SERVERPROPERTY('EngineEdition') AS engine_edition;"
-    Invoke-LabSql -Server $mi -Query "IF DB_ID('SalesDB') IS NULL CREATE
-    DATABASE SalesDB;"
-    Invoke-LabSql -Server $mi -Query "IF DB_ID('InventoryDB') IS NULL
-    CREATE DATABASE InventoryDB;"
-    Invoke-LabSql -Server $mi -Database SalesDB -Query "IF
-    OBJECT_ID('dbo.Orders') IS NULL BEGIN CREATE TABLE dbo.Orders (OrderID
-    int PRIMARY KEY, CustomerID int NOT NULL); INSERT dbo.Orders VALUES
-    (1, 10), (2, 20); END"
-    Invoke-LabSql -Server $mi -Database InventoryDB -Query "SELECT
-    COUNT(*) AS orders_seen_from_inventorydb FROM SalesDB.dbo.Orders;"
-    Invoke-LabSql -Server $mi -Query "SELECT COUNT(*) AS agent_jobs FROM
-    msdb.dbo.sysjobs;"
+    
+    Invoke-LabSql -Server $mi -Query "SELECT @@SERVERNAME AS server_name, SERVERPROPERTY('EngineEdition') AS engine_edition;"
+  
+    Invoke-LabSql -Server $mi -Query "IF DB_ID('SalesDB') IS NULL CREATE DATABASE SalesDB;"
+    Invoke-LabSql -Server $mi -Query "IF DB_ID('InventoryDB') IS NULL CREATE DATABASE InventoryDB;"
+    Invoke-LabSql -Server $mi -Database SalesDB -Query "IF OBJECT_ID('dbo.Orders') IS NULL BEGIN CREATE TABLE dbo.Orders (OrderID int PRIMARY KEY, CustomerID int NOT NULL); INSERT dbo.Orders VALUES (1, 10), (2, 20); END"
+    Invoke-LabSql -Server $mi -Database InventoryDB -Query "SELECT COUNT(*) AS orders_seen_from_inventorydb FROM SalesDB.dbo.Orders;"
+    Invoke-LabSql -Server $mi -Query "SELECT COUNT(*) AS agent_jobs FROM msdb.dbo.sysjobs;"
     ```
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image84.png)
@@ -614,9 +608,7 @@ The managed instance has no public endpoint, so you test it from sqlvm-docs, whi
     ```
     . C:\Lab\Invoke-LabSql.ps1
     $mi = '*{host}*'
-    Invoke-LabSql -Server $mi -Database SalesDB -Query "DECLARE @v
-    VECTOR(3) = '[0.1, 2, 30]'; SELECT CAST(@v AS nvarchar(100)) AS
-    vector_value;"
+    Invoke-LabSql -Server $mi -Database SalesDB -Query "DECLARE @v VECTOR(3) = '[0.1, 2, 30]'; SELECT CAST(@v AS nvarchar(100)) AS vector_value;"
     ```
 
     ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image86.png)
