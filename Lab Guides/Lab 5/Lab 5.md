@@ -322,58 +322,125 @@ In this task, you prove that the VM meets the two requirements for DocsArchive. 
 
 1. In the **Run Command Script** box, replace the script with this one and click **Run**. It enables FILESTREAM on the SQL Server service and restarts SQL Server: **PowerShell (Run command on sqlvm-docs)**
 
+Click **Review + create**.
+
+![A screenshot of a computer Description automatically
+generated](./media/image40.png)
+
+10. Then **Create**.
+
+> ![](./media/image41.png)
+>
+> **Expected result:** deployment starts and takes 8 to 12 minutes.
+> Don’t wait. Go straight to Exercise 2, then return here for Task 2.
+>
+> ![](./media/image42.png)
+
+#### **Task 2: Check the storage layout**
+
+1.  When the deployment completes, click **Go to resource**. In the
+    virtual machine’s left menu, click **Operations \> Run command**,
+    then click **RunPowerShellScript**.
+
+> ![](./media/image43.png)
+
+2.  Paste this script into the **Run Command Script** box and click
+    **Run**. It saves a small helper, **Invoke-LabSql**, that runs T-SQL
+    with the .NET client built into Windows, then checks the SQL Server
+    version and storage layout: **PowerShell (Run command on
+    sqlvm-docs)**
+
+  ```
+  New-Item -ItemType Directory -Path C:\Lab -Force | Out-Null
+  
+  function Invoke-LabSql {
+  param([string]$Server, [string]$Query, [string]$Database = 'master')
+  $cs = "Server=$Server;Database=$Database;User ID=sqladminuser;Password=Fabrikam!Lab2026;Encrypt=True;TrustServerCertificate=True;Connect Timeout=30"
+  $conn = New-Object System.Data.SqlClient.SqlConnection $cs
+  $adapter = New-Object System.Data.SqlClient.SqlDataAdapter $Query, $conn
+  $results = New-Object System.Data.DataSet
+  [void]$adapter.Fill($results)
+  foreach ($t in $results.Tables) { $t | Format-List | Out-String -Width 200 }
+    }
+  
+  # Save the helper so later scripts can load it
+  "function Invoke-LabSql {" + ${function:Invoke-LabSql} + "}" | Set-Content C:\Lab\Invoke-LabSql.ps1
+  
+  Invoke-LabSql -Server localhost -Query "SELECT SERVERPROPERTY('ProductMajorVersion') AS major_version, SERVERPROPERTY('Edition') AS edition, SERVERPROPERTY('InstanceDefaultDataPath') AS data_path, SERVERPROPERTY('InstanceDefaultLogPath') AS log_path, (SELECT TOP (1) physical_name FROM sys.master_files WHERE database_id = 2) AS tempdb_file;"
+```
+
+> ![](./media/image44.png)
+
+> **Expected result:** after up to a minute, the Output pane shows
+> major_version 17 (SQL Server 2025), an Enterprise Developer edition,
+> data_path on the F: drive, log_path on the G: drive and tempdb_file on
+> the D: drive (the local SSD). Data, log and tempdb each have their own
+> drive.
+>
+> ![A screenshot of a computer Description automatically
+> generated](./media/image45.png)
+
+#### **Task 3: Prove the selection criteria and AI readiness**
+
+In this task, you prove that the VM meets the two requirements for
+DocsArchive. First, it supports FILESTREAM, which Azure SQL Database and
+Azure SQL Managed Instance don’t; this is why DocsArchive goes to a VM.
+Second, it supports the native vector data type that Fabrikam’s planned
+AI features need.
+
+1.  In the **Run Command Script** box, replace the script with this one
+    and click **Run**. It enables FILESTREAM on the SQL Server service
+    and restarts SQL Server: **PowerShell (Run command on sqlvm-docs)**
+
     ```
-    $ns = Get-CimInstance -Namespace root\Microsoft\SqlServer -ClassName
-    __NAMESPACE |
-    Where-Object Name -like 'ComputerManagement*' | Sort-Object Name
-    -Descending | Select-Object -First 1
-    $fs = Get-CimInstance -Namespace
-    "root\Microsoft\SqlServer\($ns.Name)" -ClassName FilestreamSettings
-    -Filter "InstanceName='MSSQLSERVER'"
-    Invoke-CimMethod -InputObject $fs -MethodName EnableFilestream
-    -Arguments @{ AccessLevel = 1; ShareName = 'MSSQLSERVER' } | Out-Null
+    $ns = Get-CimInstance -Namespace root\Microsoft\SqlServer -ClassName __NAMESPACE |
+          Where-Object Name -like 'ComputerManagement*' | Sort-Object Name -Descending | Select-Object -First 1
+    $fs = Get-CimInstance -Namespace "root\Microsoft\SqlServer\$($ns.Name)" -ClassName FilestreamSettings -Filter "InstanceName='MSSQLSERVER'"
+    Invoke-CimMethod -InputObject $fs -MethodName EnableFilestream -Arguments @{ AccessLevel = 1; ShareName = 'MSSQLSERVER' } | Out-Null
+
     Restart-Service MSSQLSERVER -Force
     Start-Service SQLSERVERAGENT -ErrorAction SilentlyContinue
     Get-Service MSSQLSERVER | Select-Object Name, Status | Out-String
     ```
 
-    **Expected result**: MSSQLSERVER with status Running.
+**Expected result**: MSSQLSERVER with status Running.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image46.png)
+![](./media/image46.png)
 
-1. Replace the script with this one and click **Run**. It sets the FILESTREAM access level, creates a test database with a FILESTREAM filegroup on the data drive, and declares a vector:
+2.  Replace the script with this one and click **Run**. It sets the
+    FILESTREAM access level, creates a test database with a FILESTREAM
+    filegroup on the data drive, and declares a vector:
 
+    ```
     . C:\Lab\Invoke-LabSql.ps1
-
-    ```
-    Invoke-LabSql -Server localhost -Query "EXEC sp_configure 'filestream
-    access level', 1; RECONFIGURE;"
+    Invoke-LabSql -Server localhost -Query "EXEC sp_configure 'filestream access level', 1; RECONFIGURE;"
     Invoke-LabSql -Server localhost -Query "
-    DECLARE @p nvarchar(400) =
-    CAST(SERVERPROPERTY('InstanceDefaultDataPath') AS nvarchar(400));
+    DECLARE @p nvarchar(400) = CAST(SERVERPROPERTY('InstanceDefaultDataPath') AS nvarchar(400));
     DECLARE @s nvarchar(max) = N'CREATE DATABASE DocsArchive_Target
-    ON PRIMARY (NAME = DocsArchive_data, FILENAME = ''' + @p +
-    N'DocsArchive_Target.mdf''),
-    FILEGROUP FS CONTAINS FILESTREAM (NAME = DocsArchive_fs, FILENAME =
-    ''' + @p + N'DocsArchive_Target_fs'')';
+      ON PRIMARY (NAME = DocsArchive_data, FILENAME = ''' + @p + N'DocsArchive_Target.mdf''),
+      FILEGROUP FS CONTAINS FILESTREAM (NAME = DocsArchive_fs, FILENAME = ''' + @p + N'DocsArchive_Target_fs'')';
     IF DB_ID('DocsArchive_Target') IS NULL EXEC (@s);
-    SELECT name, type_desc, physical_name FROM sys.master_files WHERE
-    database_id = DB_ID('DocsArchive_Target');
+    SELECT name, type_desc, physical_name FROM sys.master_files WHERE database_id = DB_ID('DocsArchive_Target');
     "
-    Invoke-LabSql -Server localhost -Query "DECLARE @v VECTOR(3) = '[0.1,
-    2, 30]'; SELECT CAST(@v AS nvarchar(100)) AS vector_value;"
+    Invoke-LabSql -Server localhost -Query "DECLARE @v VECTOR(3) = '[0.1, 2, 30]'; SELECT CAST(@v AS nvarchar(100)) AS vector_value;"
     ```
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image47.png)
+![](./media/image47.png)
 
-    **Expected result**: three files for DocsArchive_Target, one of them with type_desc FILESTREAM, followed by a vector_value of the three numbers (for example \[1.0000000e-001,2.0000000e+000,3.0000000e+001\]). FILESTREAM works because this is a full SQL Server instance. The vector works because the image is SQL Server 2025; a SQL Server 2022 image has no vector data type.
+**Expected result**: three files for DocsArchive_Target, one of them
+with type_desc FILESTREAM, followed by a vector_value of the three
+numbers (for example \[1.0000000e-001,2.0000000e+000,3.0000000e+001\]).
+FILESTREAM works because this is a full SQL Server instance. The vector
+works because the image is SQL Server 2025; a SQL Server 2022 image has
+no vector data type.
 
-    >[!Note] If you see an error about FILESTREAM being disabled, step 1 didn’t finish. Run step 1 again, wait for Running, then run this step again.
+Note: If you see an error about FILESTREAM being disabled, step 1 didn’t
+finish. Run step 1 again, wait for Running, then run this step again.
 
-    ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image48.png)
+![A screenshot of a computer Description automatically
+generated](./media/image48.png)
 
-
-## Exercise 2: Deploy Azure SQL Database
+### **Exercise 2: Deploy Azure SQL Database**
 
 **Duration:** 10 minutes
 
