@@ -246,7 +246,7 @@ You save an order, fail the group over to East US, and confirm that the order is
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%208/media/image38.png)
 
-1. Run this, replacing **@lab.labinstance.id** with your suffix:
+1. Run this:
 
     **Bash**
 
