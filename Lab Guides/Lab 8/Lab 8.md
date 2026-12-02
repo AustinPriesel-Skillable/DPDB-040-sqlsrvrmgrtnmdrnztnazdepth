@@ -80,7 +80,7 @@ After completing this lab, you will be able to:
 
 ### Task 2: Create the secondary server
 
-1. In the portal search bar, type `SQL servers`, select **SQL servers** under **Services**, and click **+ Create**.
+1. In the portal search bar, type `SQL servers`, select **SQL servers** under **Services**, and under Azure SQL Database create a **SQL Logical Server**.
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%208/media/image14.png)
 
