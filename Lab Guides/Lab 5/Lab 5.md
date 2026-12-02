@@ -571,9 +571,9 @@ The managed instance has no public endpoint, so you test it from sqlvm-docs, whi
 
 1. Paste this script, replace ***{host}*** with the Host value you copied, and click **Run**. It connects from the VM to the managed instance over the virtual network, creates the two Wave 2 databases, runs the kind of cross-database query that failed on Azure SQL Database, and checks SQL Agent: **PowerShell (Run command on sqlvm-docs)**
 
-    . C:\Lab\Invoke-LabSql.ps1
 
     ```
+    . C:\Lab\Invoke-LabSql.ps1
     $mi = '*{host}*'
     Invoke-LabSql -Server $mi -Query "SELECT @@SERVERNAME AS server_name,
     SERVERPROPERTY('EngineEdition') AS engine_edition;"
@@ -595,11 +595,12 @@ The managed instance has no public endpoint, so you test it from sqlvm-docs, whi
 
 
 ### Expected result:
-    - server_name is your instance name and engine_edition is 8, which identifies Azure SQL Managed Instance.
 
-    - orders_seen_from_inventorydb is 2. InventoryDB reads SalesDB with a three-part name, the kind of query that returned error 40515 on Azure SQL Database.
+- server_name is your instance name and engine_edition is 8, which identifies Azure SQL Managed Instance.
 
-    - agent_jobs is 0 or higher, with no error. Azure SQL Database has no msdb and no SQL Agent.
+- orders_seen_from_inventorydb is 2. InventoryDB reads SalesDB with a three-part name, the kind of query that returned error 40515 on Azure SQL Database.
+
+- agent_jobs is 0 or higher, with no error. Azure SQL Database has no msdb and no SQL Agent.
 
 
 >[!Note] If the output shows a timeout or “network-related” error, check that the instance Status is Ready, that *{host}* was replaced with the full Host value, and that sqlvm-docs is in subnet snet-sqlvm of vnet-fabrikam (the VM’s Networking page).
@@ -610,9 +611,8 @@ The managed instance has no public endpoint, so you test it from sqlvm-docs, whi
 
 1. Replace the script with this one, replace ***{host}*** again, and click **Run**: **PowerShell (Run command on sqlvm-docs)**
 
-    . C:\Lab\Invoke-LabSql.ps1
-
     ```
+    . C:\Lab\Invoke-LabSql.ps1
     $mi = '*{host}*'
     Invoke-LabSql -Server $mi -Database SalesDB -Query "DECLARE @v
     VECTOR(3) = '[0.1, 2, 30]'; SELECT CAST(@v AS nvarchar(100)) AS
