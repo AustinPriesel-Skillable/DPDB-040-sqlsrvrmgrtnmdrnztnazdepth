@@ -290,7 +290,7 @@ The forecasting team expects the daily feed to double during the holiday season.
 
 ### Task 1: Scale up the primary
 
-1. Open the **ReportingHS** database page. In the left menu, click **Settings \> Compute + storage**.
+1. Open the **ReportingHS_AI** database page. In the left menu, click **Settings \> Compute + storage**.
 
     ![A screenshot of a computer screen Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%206/media/image38.png)
 
