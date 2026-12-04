@@ -307,19 +307,23 @@ The forecasting team expects the daily feed to double during the holiday season.
 
 ### Task 2: Confirm the replica kept its own size
 
-1. Open **ReportingHS_AI**, open **Query editor**, and run the same query.
+1. Open **ReportingHS_AI**, open **Query editor**, and run the  query.
 
-    **Expected result:** database_name **ReportingHS_AI** and service_objective **HS_Gen5_2**. The primary and the named replica scale separately, so you can size each workload for its own demand.
+   **T-SQL (on ReportingHS_AI)**
+
+    `SELECT DB_NAME() AS database_name, DATABASEPROPERTYEX(DB_NAME(), 'ServiceObjective') AS service_objective;`
+
+    **Expected result:** database_name **ReportingHS_AI** and service_objective **HS_Gen5_4**. The primary and the named replica scale separately, so you can size each workload for its own demand.
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%206/media/image41.png)
 
-1. On **ReportingHS**, open **Query editor** and run:
+1. On **ReportingHS**, open **Query editor** and run the same query as **ReportingHS_AI**:
 
     **T-SQL (on ReportingHS)**
 
     `SELECT DB_NAME() AS database_name, DATABASEPROPERTYEX(DB_NAME(), 'ServiceObjective') AS service_objective;`
 
-    **Expected result:** database_name **ReportingHS** and service_objective **HS_Gen5_4**.
+    **Expected result:** database_name **ReportingHS** and service_objective **HS_Gen5_2**.
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%206/media/image42.png)
 
