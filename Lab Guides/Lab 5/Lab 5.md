@@ -315,65 +315,7 @@ DocsArchive goes to a VM because it uses FILESTREAM, which neither PaaS target s
 
     ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image45.png)
 
-
-### Task 3: Prove the selection criteria and AI readiness
-
-In this task, you prove that the VM meets the two requirements for DocsArchive. First, it supports FILESTREAM, which Azure SQL Database and Azure SQL Managed Instance don’t; this is why DocsArchive goes to a VM. Second, it supports the native vector data type that Fabrikam’s planned AI features need.
-
-1. In the **Run Command Script** box, replace the script with this one and click **Run**. It enables FILESTREAM on the SQL Server service and restarts SQL Server: **PowerShell (Run command on sqlvm-docs)**
-
-    Click **Review + create**.
-    
-    ![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image40.png)
-
-10. Then **Create**.
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image41.png)
-    
-    **Expected result:** deployment starts and takes 8 to 12 minutes. Don’t wait. Go straight to Exercise 2, then return here for Task 2.
-    
-    ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image42.png)
-
-#### **Task 2: Check the storage layout**
-
-1.  When the deployment completes, click **Go to resource**. In the
-    virtual machine’s left menu, click **Operations \> Run command**,
-    then click **RunPowerShellScript**.
-    
-    ![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image43.png)
-
-2.  Paste this script into the **Run Command Script** box and click
-    **Run**. It saves a small helper, **Invoke-LabSql**, that runs T-SQL
-    with the .NET client built into Windows, then checks the SQL Server
-    version and storage layout: **PowerShell (Run command on
-    sqlvm-docs)**
-
-  ```
-  New-Item -ItemType Directory -Path C:\Lab -Force | Out-Null
-  
-  function Invoke-LabSql {
-  param([string]$Server, [string]$Query, [string]$Database = 'master')
-  $cs = "Server=$Server;Database=$Database;User ID=sqladminuser;Password=Fabrikam!Lab2026;Encrypt=True;TrustServerCertificate=True;Connect Timeout=30"
-  $conn = New-Object System.Data.SqlClient.SqlConnection $cs
-  $adapter = New-Object System.Data.SqlClient.SqlDataAdapter $Query, $conn
-  $results = New-Object System.Data.DataSet
-  [void]$adapter.Fill($results)
-  foreach ($t in $results.Tables) { $t | Format-List | Out-String -Width 200 }
-    }
-  
-  # Save the helper so later scripts can load it
-  "function Invoke-LabSql {" + ${function:Invoke-LabSql} + "}" | Set-Content C:\Lab\Invoke-LabSql.ps1
-  
-  Invoke-LabSql -Server localhost -Query "SELECT SERVERPROPERTY('ProductMajorVersion') AS major_version, SERVERPROPERTY('Edition') AS edition, SERVERPROPERTY('InstanceDefaultDataPath') AS data_path, SERVERPROPERTY('InstanceDefaultLogPath') AS log_path, (SELECT TOP (1) physical_name FROM sys.master_files WHERE database_id = 2) AS tempdb_file;"
-```
-
-![](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image44.png)
-
-**Expected result:** after up to a minute, the Output pane shows major_version 17 (SQL Server 2025), an Enterprise Developer edition, data_path on the F: drive, log_path on the G: drive and tempdb_file on the D: drive (the local SSD). Data, log and tempdb each have their own drive.
-
-![A screenshot of a computer Description automatically generated](https://raw.githubusercontent.com/technofocus-pte/sqlsrvrmgrtnmdrnztnazdepth/refs/heads/main/Lab%20Guides/Lab%205/media/image45.png)
-
-#### **Task 3: Prove the selection criteria and AI readiness**
+### **Task 3: Prove the selection criteria and AI readiness**
 
 In this task, you prove that the VM meets the two requirements for
 DocsArchive. First, it supports FILESTREAM, which Azure SQL Database and
